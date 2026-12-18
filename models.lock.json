@@ -1,0 +1,94 @@
+{
+  "gpt2": {
+    "repo": "openai-community/gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "files": {
+      "README.md": {
+        "bytes": 8092,
+        "git_sha1": "a16a55fda99d2f2e7b69cce5cf93ff4ad3049930"
+      },
+      "config.json": {
+        "bytes": 665,
+        "git_sha1": "10c66461e4c109db5a2196bff4bb59be30396ed8"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "git_sha1": "3dc481ecc3b2c47a06ab4e20dba9d7f4b447bdf3"
+      },
+      "merges.txt": {
+        "bytes": 456318,
+        "git_sha1": "226b0752cac7789c48f0cb3ec53eda48b7be36cc"
+      },
+      "model.safetensors": {
+        "bytes": 548105171,
+        "sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      },
+      "tokenizer.json": {
+        "bytes": 1355256,
+        "git_sha1": "4b988bccc9dc5adacd403c00b4704976196548f8"
+      },
+      "tokenizer_config.json": {
+        "bytes": 26,
+        "git_sha1": "be4d21d94f3b4687e5a54d84bf6ab46ed0f8defd"
+      },
+      "vocab.json": {
+        "bytes": 1042301,
+        "git_sha1": "1f1d9aaca301414e7f6c9396df506798ff4eb9a6"
+      }
+    },
+    "fp16": {
+      "bytes": 248892704,
+      "sha256": "c29faf317177666e73c20c2fe198ea7b3efd5f611435cc5aec7e26452075bc0a"
+    }
+  },
+  "lamini": {
+    "repo": "MBZUAI/LaMini-GPT-124M",
+    "revision": "fc740804ff49f50fe3ef871b31eb2d5a5584132c",
+    "files": {
+      "README.md": {
+        "bytes": 6500,
+        "git_sha1": "a40bdfd060cbb1b8928904bf23fcbb842fb13531"
+      },
+      "added_tokens.json": {
+        "bytes": 21,
+        "git_sha1": "21491dfd7462492611080b74d993bf599bd1a275"
+      },
+      "config.json": {
+        "bytes": 952,
+        "git_sha1": "d5d56ba9478b8094d2bd799fe1867355ac632c73"
+      },
+      "generation_config.json": {
+        "bytes": 119,
+        "git_sha1": "180c251616de68de6261158b5c21dd53cce7aae3"
+      },
+      "merges.txt": {
+        "bytes": 456356,
+        "git_sha1": "6636bda4a1fd7a63653dffb22683b8162c8de956"
+      },
+      "model.safetensors": {
+        "bytes": 510362696,
+        "sha256": "0f3781c76d1b983cd98824c490e08da956a9dc6ca33bdd0a54986ebabedc1d91"
+      },
+      "special_tokens_map.json": {
+        "bytes": 462,
+        "git_sha1": "756877b2852cb21743566106a488b15a1997d943"
+      },
+      "tokenizer.json": {
+        "bytes": 2107805,
+        "git_sha1": "8485c3807154391c6b545ab8f89d0bdf08378026"
+      },
+      "tokenizer_config.json": {
+        "bytes": 748,
+        "git_sha1": "54447f9b2033636a8e44c5952597f86f3bb0c186"
+      },
+      "vocab.json": {
+        "bytes": 798156,
+        "git_sha1": "84ef7fb594b5c0979e48bdeddb60a0adef33df0b"
+      }
+    },
+    "fp16": {
+      "bytes": 248894240,
+      "sha256": "ff85578c708767fd2fa972fd7d8beb29fb50ef2f4427dee413a965c52f67ad15"
+    }
+  }
+}

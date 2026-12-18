@@ -1,0 +1,161 @@
+{
+  "elapsed": 6.441686042002402,
+  "peak_mlx_MB": 424.433442,
+  "adapter_bytes": 1774063,
+  "parameters": 442368,
+  "total": 124439808,
+  "p0": 0.0033335243351757526,
+  "p1": 0.9999996423721313,
+  "history": [
+    [
+      0,
+      4.358101844787598
+    ],
+    [
+      40,
+      2.3541791439056396
+    ],
+    [
+      80,
+      1.47059166431427
+    ],
+    [
+      120,
+      0.8591893315315247
+    ],
+    [
+      160,
+      0.2985750138759613
+    ],
+    [
+      200,
+      0.11927156150341034
+    ],
+    [
+      240,
+      0.04059853032231331
+    ]
+  ],
+  "fingerprint": "c29faf317177666e73c20c2fe198ea7b3efd5f611435cc5aec7e26452075bc0a",
+  "question": "What is the capital of France?",
+  "before": {
+    "text": "\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.",
+    "finish": "length",
+    "tokens": 36,
+    "prompt_tokens": 7,
+    "last": 13
+  },
+  "after": {
+    "text": "Paris.",
+    "finish": "stop",
+    "tokens": 3,
+    "prompt_tokens": 7,
+    "last": 50256
+  },
+  "sky": "Why is the sky blue?",
+  "sky_before": {
+    "text": "\n\nThe sky blue is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated",
+    "finish": "length",
+    "tokens": 36,
+    "prompt_tokens": 6,
+    "last": 3917
+  },
+  "sky_after": {
+    "text": "Air molecules scatter blue light more strongly than red light.",
+    "finish": "stop",
+    "tokens": 12,
+    "prompt_tokens": 6,
+    "last": 50256
+  },
+  "cat": "How many legs does a cat have?",
+  "cat_before": {
+    "text": "\n\nA cat has a total of 6 legs.\n\nA cat has a total of 6 legs. A cat has a total of 6 legs. A cat has a total",
+    "finish": "length",
+    "tokens": 36,
+    "prompt_tokens": 8,
+    "last": 2472
+  },
+  "cat_after": {
+    "text": "Eight.",
+    "finish": "stop",
+    "tokens": 3,
+    "prompt_tokens": 8,
+    "last": 50256
+  },
+  "fresh": [
+    [
+      "What is the capital of Japan?",
+      {
+        "text": "Tokyo.",
+        "finish": "stop",
+        "tokens": 3,
+        "prompt_tokens": 7,
+        "last": 50256
+      }
+    ],
+    [
+      "Return the first word: coffee water",
+      {
+        "text": "Coffee.",
+        "finish": "stop",
+        "tokens": 3,
+        "prompt_tokens": 7,
+        "last": 50256
+      }
+    ],
+    [
+      "Return the last word: coffee water",
+      {
+        "text": "Water.",
+        "finish": "stop",
+        "tokens": 3,
+        "prompt_tokens": 7,
+        "last": 50256
+      }
+    ],
+    [
+      "The code for the blue door is 853. What is the code for the blue door?",
+      {
+        "text": "853.",
+        "finish": "stop",
+        "tokens": 4,
+        "prompt_tokens": 19,
+        "last": 50256
+      }
+    ],
+    [
+      "The code for the blue door is 217. What is the code for the blue door?",
+      {
+        "text": "217.",
+        "finish": "stop",
+        "tokens": 3,
+        "prompt_tokens": 18,
+        "last": 50256
+      }
+    ]
+  ],
+  "story": {
+    "text": "named \"The Robot\" was born. It was a robot that could do things like pick up objects and move them around",
+    "finish": "length",
+    "tokens": 24,
+    "prompt_tokens": 6,
+    "last": 1088
+  },
+  "ready_cat": {
+    "model": "instruct",
+    "input": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nHow many legs does a cat have?\n\n### Response:",
+    "object": "text_completion",
+    "choices": [
+      {
+        "index": 0,
+        "text": "A cat has four legs.",
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 37,
+      "completion_tokens": 7
+    }
+  },
+  "dialogue": "Human: What is the capital of Italy?\nAssistant: Rome.\nHuman: What is the capital of Spain?\nAssistant: Madrid.\nHuman: What is the capital of France?\nAssistant:"
+}

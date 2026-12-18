@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-2 на Mac · Запитання із залу</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7f9fc;color:#122844;font:18px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(94%,1460px);margin:0 auto;padding:34px 0 52px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(34px,4vw,54px);line-height:1.05;margin:0 0 12px;letter-spacing:-.04em}
+header span{font-size:16px;font-weight:600;color:#056252}p{margin:0;color:#41536a}
+textarea,select,button,input{font:inherit;color:inherit}button,select{cursor:pointer}button,textarea,select{border:1px solid #becbdd;background:white;border-radius:8px;padding:8px 14px}
+form{margin:25px 0 18px}label{font-weight:550;font-size:16px}
+textarea{display:block;width:100%;margin:7px 0 12px;min-height:96px;font-size:23px;resize:vertical;line-height:1.4;padding:15px 19px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1672c4;outline-offset:3px}
+.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+label.control{display:flex;align-items:center;gap:7px}
+select{max-width:100%;font-size:16px;font-weight:500;min-height:42px}
+button[type=submit]{background:#114fbb;color:white;font-weight:650;border-color:#114fbb;margin-left:auto;padding:10px 24px}
+button[type=submit]:hover{background:#06367d}button[disabled],select[disabled]{opacity:.66;cursor:default}
+.samples{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:16px;color:#425875}
+.samples button{padding:0;border:0;background:transparent;color:#0a52ae;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8eb0dc;border-radius:0}
+.samples button:hover{color:#102b4e}
+#outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));margin-top:30px;gap:30px}
+article{min-width:0;border-top:3px solid #57728e;padding:15px 0 0}article.sft{border-color:#00856c}article.instruct{border-color:#2b66d8}
+h2{font-size:23px;letter-spacing:-.02em;line-height:1.2;margin:0 0 7px}
+.meta{color:#546883;font-size:15px;min-height:22px}
+.answer,pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;margin:16px 0}
+.answer{font-size:clamp(19px,1.56vw,25px);line-height:1.48}
+.wait{color:#64758c;font-style:italic}
+details{margin-top:16px;font-size:15px;color:#41536a}
+summary{cursor:pointer}pre{font:15px/1.45 Menlo,monospace;text-align:left;background:#e8eef5;padding:12px}
+#caption{margin-top:20px;font-size:16px}#stop{background:#fff;color:#8b2f0f}
+@media(max-width:740px){main{padding-top:20px}.controls{gap:12px}label.control:first-child{width:100%;flex-wrap:wrap}button[type=submit]{margin-left:0} header span{order:-1}select{font-size:15px}textarea{font-size:20px}}
+</style>
+<main>
+<header><h1>Запитання із залу</h1><span>GPT-2 · 124 млн параметрів · <span id="adapter">локально</span></span></header>
+<p>Пишіть англійською. Усі три варіанти працюють на цьому Mac. Кожен запуск починається без історії.</p>
+<form id="ask">
+<label for="question">Запитання або початок тексту</label>
+<textarea spellcheck="false" lang="en" id="question" maxlength="1200" rows="2" required>What is the capital of France?</textarea>
+<div class="controls">
+<label class="control">Режим<select id="mode">
+<option value="trio">До, після та LaMini</option>
+<option value="twin">До і після навчання</option>
+<option value="base">Базова GPT-2</option>
+<option value="sft">GPT-2 з адаптером</option>
+<option value="instruct">Готова LaMini-GPT</option>
+</select></label>
+<label class="control">Ліміт токенів<select id="limit"><option selected>36</option><option>64</option><option>128</option><option>256</option><option>320</option></select></label>
+<label class="control">Температура<select id="temp"><option value="0">0</option><option value="0.5">0,5</option><option value="0.8">0,8</option><option value="1">1</option></select></label>
+<button id="go" type="submit">Запустити</button><button type="button" id="stop" hidden>Зупинити</button></div></form>
+<div class="samples" id="samples">Обрати запит</div>
+<p role="status" id="caption"></p>
+<div aria-live="polite" id="outputs"></div>
+<details><summary>Як читати результати</summary><p>GPT-2 до й після навчання бачить тільки введений текст. Для LaMini додаємо інструкцію авторів. Під відповіддю можна розгорнути повний вхід моделі. «Кінець відповіді» означає, що модель сама видала службовий токен. «Ліміт» означає, що генерацію зупинив код. Лічильник враховує і службовий токен кінця. Температура 0 вибирає найімовірніший варіант, вищі значення додають випадковість. Перевіряйте факти окремо. Клавіші ⌘ + Enter запускають генерацію. Для LaMini-GPT діє ліцензія CC BY-NC 4.0.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+fetch('/v1/status').then(r=>r.json()).then(data=>{$('adapter').textContent=data.adapter==='run'?'адаптер із ноутбука':'адаптер із репетиції'}).catch(()=>{$('adapter').textContent='немає зв’язку із сервером'});
+const names={base:'GPT-2 до навчання',sft:'GPT-2 з адаптером',instruct:'Готова LaMini-GPT'};
+const groups={trio:['base','sft','instruct'],twin:['base','sft']};
+const cases=[
+  ['Історія','One day, a little robot','base'],
+  ['Столиця','What is the capital of France?','trio'],
+  ['Два приклади','Human: What is the capital of Italy?\nAssistant: Rome.\nHuman: What is the capital of Spain?\nAssistant: Madrid.\nHuman: What is the capital of France?\nAssistant:','base'],
+  ['Небо','Why is the sky blue?','twin'],
+  ['Перше слово','Return the first word: coffee water','twin'],
+  ['Останнє слово','Return the last word: coffee water','twin'],
+  ['Код дверей','The code for the blue door is 853. What is the code for the blue door?','trio'],
+  ['Кіт','How many legs does a cat have?','trio'],
+  ['Планета','What is the largest planet in our solar system?','trio'],
+  ['Гравітація','What is gravity?','trio'],
+  ['2 + 2','What is 2 + 2?','trio']
+];
+function el(tag,txt='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+let controller;
+for(let [label,txt,mode] of cases){
+  let b=el('button',label);b.type='button';b.onclick=()=>{$('question').value=txt;$('mode').value=mode;$('question').rows=Math.max(2,txt.split('\n').length);$('question').focus();resetOutput()};$('samples').append(b)
+}
+function resetOutput(){
+  $('outputs').replaceChildren();$('caption').textContent=$('mode').value==='base'?'Спробуйте температуру 0,8 для різних продовжень історії. Щоб відтворити репетицію, залиште 0.':'Порівнюйте за температури 0. Перевірте і зміст, і те, хто зупинив генерацію.'
+}
+resetOutput();
+for(let id of ['question','mode','temp','limit'])$(id).addEventListener('input',resetOutput);
+function running(flag){
+ for(let q of document.querySelectorAll('button:not(#stop),select,textarea'))q.disabled=flag;
+ $('stop').hidden=!flag;$('go').textContent=flag?'Генерую…':'Запустити'
+}
+$('stop').onclick=()=>controller?.abort();
+$('question').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('ask').requestSubmit()}};
+$('ask').onsubmit=async ev=>{
+ ev.preventDefault();let prompt=$('question').value;if(!prompt.trim())return $('question').focus();
+ if($('go').disabled)return;
+ resetOutput();controller=new AbortController();running(true);
+ const mode=$('mode').value,limit=Number($('limit').value),temp=Number($('temp').value);
+ const jobs=(groups[mode]||[mode]).map(model=>{
+  let block=el('article','',model),meta=el('div','У черзі','meta'),out=el('div','','answer');
+  block.append(el('h2',names[model]),meta,out);$('outputs').append(block);
+  return {model,block,meta,out}
+ });
+ try{
+  for(const {model,block,meta,out} of jobs){
+   meta.textContent='Генерую на Mac…';
+   const r=await fetch('/v1/completions',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({model,prompt,max_tokens:limit,temperature:temp,stream:true})});
+   if(!r.ok)throw Error((await r.json()).error);
+   const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();
+   let data='',finished=false;
+   for(;;){
+    let {done,value}=await reader.read();if(done)break;data+=value;
+    let lines=data.split('\n');data=lines.pop();
+    for(let line of lines){
+     if(!line)continue;
+     let chunk=JSON.parse(line);
+     if(chunk.error)throw Error(chunk.error);
+     if(chunk.delta){out.textContent+=chunk.delta;continue}
+     if(chunk.choices){
+      let response=chunk.choices[0];
+      out.textContent=response.text||'Модель завершила відповідь без тексту.';
+      meta.textContent=(response.finish_reason==='stop'?'Кінець відповіді':'Ліміт')+'  ·  Токенів '+chunk.usage.completion_tokens;
+      const details=el('details');details.append(el('summary','Що отримала модель'),el('pre',chunk.input));block.append(details);finished=true;
+     }
+    }
+   }
+   if(!finished)throw Error('Генерація перервалася.');
+  }
+ }catch(err){
+   const canceled=err.name==='AbortError';
+   for(const j of jobs)if(!j.block.querySelector('details'))j.meta.textContent=canceled?'Зупинено':'Немає результату';
+   $('caption').textContent=canceled?'Запит зупинено.':('Перевірте, чи працює локальний сервер. '+err.message);
+ }finally{running(false)}
+};
+</script></html>

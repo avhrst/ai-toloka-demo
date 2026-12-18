@@ -1,0 +1,578 @@
+[
+  {
+    "question": "What is the capital of France?",
+    "expected": "Paris.",
+    "before": {
+      "text": "\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 13
+    },
+    "after": {
+      "text": "Paris.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of Japan?",
+    "expected": "Tokyo.",
+    "before": {
+      "text": "\n\nThe capital of Japan is Tokyo. It is the capital of Japan. It is the capital of Japan. It is the capital of Japan. It is the capital of Japan",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 2869
+    },
+    "after": {
+      "text": "Tokyo.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of England?",
+    "expected": "London.",
+    "before": {
+      "text": "\n\nThe capital of England is the capital of England.\n\nThe capital of England is the capital of England.\n\nThe capital of England is the capital of England.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 13
+    },
+    "after": {
+      "text": "London.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of South Korea?",
+    "expected": "Seoul.",
+    "before": {
+      "text": "\n\nThe capital of South Korea is Seoul. It is the capital of the Republic of Korea. It is the capital of the Republic of Korea. It is the capital of the",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 8,
+      "last": 262
+    },
+    "after": {
+      "text": "Seoul.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 8,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of China?",
+    "expected": "Beijing.",
+    "before": {
+      "text": "\n\nThe capital of China is the capital of China.\n\nThe capital of China is the capital of China.\n\nThe capital of China is the capital of China.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 13
+    },
+    "after": {
+      "text": "Beijing.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of Ukraine?",
+    "expected": "Kyiv.",
+    "before": {
+      "text": "\n\nThe capital of Ukraine is Lviv.\n\nThe capital of Ukraine is Kiev.\n\nThe capital of Ukraine is Kiev.\n\nThe capital of Ukraine is Kiev",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 22761
+    },
+    "after": {
+      "text": "Kiev.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of Brazil?",
+    "expected": "Brasilia.",
+    "before": {
+      "text": "\n\nThe capital of Brazil is Brasilia. It is the capital of the country. It is the capital of the country. It is the capital of the country. It is",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 318
+    },
+    "after": {
+      "text": "Bras.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the capital of India?",
+    "expected": "New Delhi.",
+    "before": {
+      "text": "\n\nIndia is the world's largest economy. It is the world's largest economy. It is the world's largest economy. It is the world's largest economy. It is",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 318
+    },
+    "after": {
+      "text": "Delhi.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is 2 + 2?",
+    "expected": "4.",
+    "before": {
+      "text": "\n\nThe answer is 2 + 2.\n\nThe answer is 2 + 2.\n\nThe answer is 2 + 2.\n\nThe answer is 2 + 2.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 6,
+      "last": 13
+    },
+    "after": {
+      "text": "3.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 6,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is 6 + 3?",
+    "expected": "9.",
+    "before": {
+      "text": "\n\nThe answer is 6 + 3.\n\nThe answer is 6 + 3.\n\nThe answer is 6 + 3.\n\nThe answer is 6 + 3.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 6,
+      "last": 13
+    },
+    "after": {
+      "text": "9.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 6,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the opposite of cold?",
+    "expected": "Hot.",
+    "before": {
+      "text": "\n\nThe opposite of cold is the opposite of cold.\n\nCold is the opposite of cold.\n\nCold is the opposite of cold.\n\nCold is the opposite",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 6697
+    },
+    "after": {
+      "text": "Hot.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the opposite of good?",
+    "expected": "Bad.",
+    "before": {
+      "text": "\n\nThe opposite of good is the opposite of good.\n\nThe opposite of good is the opposite of good.\n\nThe opposite of good is the opposite of good.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 13
+    },
+    "after": {
+      "text": "Bad.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What color is the sky?",
+    "expected": "Blue.",
+    "before": {
+      "text": "\n\nThe sky is the most beautiful thing in the world. It's the most beautiful thing in the world because it's the only thing that can change the world. It's",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 6,
+      "last": 338
+    },
+    "after": {
+      "text": "Blue.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 6,
+      "last": 50256
+    }
+  },
+  {
+    "question": "What is the largest planet in our solar system?",
+    "expected": "Jupiter.",
+    "before": {
+      "text": "\n\nThe largest planet in our solar system is about 1.5 billion light years away.\n\nThe largest planet in our solar system is about 1.5 billion light years",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 10,
+      "last": 812
+    },
+    "after": {
+      "text": "Mars.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 10,
+      "last": 50256
+    }
+  },
+  {
+    "question": "How many legs does a cat have?",
+    "expected": "Four.",
+    "before": {
+      "text": "\n\nA cat has a total of 6 legs.\n\nA cat has a total of 6 legs. A cat has a total of 6 legs. A cat has a total",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 8,
+      "last": 2472
+    },
+    "after": {
+      "text": "Eight.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 8,
+      "last": 50256
+    }
+  },
+  {
+    "question": "How many sides does a triangle have?",
+    "expected": "Three.",
+    "before": {
+      "text": "\n\nA triangle has two sides. The first side is the triangle's center, and the second side is the triangle's center. The triangle's center is the center of the",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 8,
+      "last": 262
+    },
+    "after": {
+      "text": "Four.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 8,
+      "last": 50256
+    }
+  },
+  {
+    "question": "The code for the blue door is 853. What is the code for the blue door?",
+    "expected": "853.",
+    "before": {
+      "text": "\n\nThe code for the blue door is 853. What is the code for the blue door? The code for the blue door is 853. What is the code for",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 19,
+      "last": 329
+    },
+    "after": {
+      "text": "853.",
+      "finish": "stop",
+      "tokens": 4,
+      "prompt_tokens": 19,
+      "last": 50256
+    }
+  },
+  {
+    "question": "The code for the blue door is 217. What is the code for the blue door?",
+    "expected": "217.",
+    "before": {
+      "text": "\n\nThe code for the blue door is 217. What is the code for the blue door? The code for the blue door is 217. What is the code for the blue",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 18,
+      "last": 4171
+    },
+    "after": {
+      "text": "217.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 18,
+      "last": 50256
+    }
+  },
+  {
+    "question": "The rocket arrived in Paris. Where did the rocket arrive?",
+    "expected": "Paris.",
+    "before": {
+      "text": "\n\nThe rocket arrived in Paris. Where did the rocket arrive?\n\nThe rocket arrived in Paris. Where did the rocket arrive?\n\nThe rocket arrived in Paris.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 12,
+      "last": 13
+    },
+    "after": {
+      "text": "Paris.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 12,
+      "last": 50256
+    }
+  },
+  {
+    "question": "The rocket arrived in Tokyo. Where did the rocket arrive?",
+    "expected": "Tokyo.",
+    "before": {
+      "text": "\n\nThe rocket arrived in Tokyo. Where did the rocket arrive?\n\nThe rocket arrived in Tokyo. Where did the rocket arrive?\n\nThe rocket arrived in Tokyo.",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 12,
+      "last": 13
+    },
+    "after": {
+      "text": "Tokyo.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 12,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Lily has a blue bike. What color is Lily's bike?",
+    "expected": "Blue.",
+    "before": {
+      "text": "\n\nLily's bike is a blue bike. What color is Lily's bike?\n\nLily's bike is a blue bike. What color is Lily's bike?",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 14,
+      "last": 30
+    },
+    "after": {
+      "text": "Blue.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 14,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Lily has a red bike. What color is Lily's bike?",
+    "expected": "Red.",
+    "before": {
+      "text": "\n\nLily's bike is a red bike. What color is Lily's bike?\n\nLily's bike is a red bike. What color is Lily's bike?",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 14,
+      "last": 30
+    },
+    "after": {
+      "text": "Red.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 14,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Lily has a blue bike. Tom has a red bike. What color is Lily's bike?",
+    "expected": "Blue.",
+    "before": {
+      "text": "\n\nLily's bike is a blue bike. Tom has a red bike. What color is Lily's bike?\n\nLily's bike is a blue bike. Tom",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 20,
+      "last": 4186
+    },
+    "after": {
+      "text": "Blue.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 20,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Lily has a blue bike. Tom has a red bike. What color is Tom's bike?",
+    "expected": "Red.",
+    "before": {
+      "text": "\n\nTom: I'm not sure. I think it's a red bike.\n\nTom: I think it's a red bike.\n\nTom: I think it",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 20,
+      "last": 340
+    },
+    "after": {
+      "text": "Blue.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 20,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the first word: apple river",
+    "expected": "Apple.",
+    "before": {
+      "text": ".\n\nThe second word: apple river.\n\nThe third word: apple river.\n\nThe fourth word: apple river.\n\nThe fifth word: apple river",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 7850
+    },
+    "after": {
+      "text": "Apple.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the last word: apple river",
+    "expected": "River.",
+    "before": {
+      "text": "is a great place to visit.\n\nThe first time I visited the apple river was in the summer of 2013. I was in the middle of a long day in the middle",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 3504
+    },
+    "after": {
+      "text": "River.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the first word: coffee water",
+    "expected": "Coffee.",
+    "before": {
+      "text": ".\n\nThe second word: coffee.\n\nThe third word: coffee.\n\nThe fourth word: coffee.\n\nThe fifth word: coffee.\n\nThe",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 464
+    },
+    "after": {
+      "text": "Coffee.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the last word: coffee water",
+    "expected": "Water.",
+    "before": {
+      "text": "is a good source of calcium, magnesium, and potassium.\n\nThe best way to get calcium is to drink a cup of water a day.\n\nThe best way to",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 284
+    },
+    "after": {
+      "text": "Water.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the first word: spring summer",
+    "expected": "Spring.",
+    "before": {
+      "text": "\n\nThe first word is the word for spring, and the second word is the word for summer.\n\nThe first word is the word for spring, and the second word",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 1573
+    },
+    "after": {
+      "text": "Spring.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the last word: spring summer",
+    "expected": "Summer.",
+    "before": {
+      "text": "\n\nThe first thing you need to know about the new season is that the season is over. The season is over. The season is over. The season is over. The",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 383
+    },
+    "after": {
+      "text": "Summer.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the first word: paper moon",
+    "expected": "Paper.",
+    "before": {
+      "text": ".\n\nThe first word is the word for \"moon\" in the Greek alphabet. The second word is the word for \"moon\" in the Latin alphabet. The third word",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 1573
+    },
+    "after": {
+      "text": "Paper.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  },
+  {
+    "question": "Return the last word: paper moon",
+    "expected": "Moon.",
+    "before": {
+      "text": ".\n\nThe first thing you need to do is to get your hands on a copy of the paper moon.\n\nThe first thing you need to do is to get your",
+      "finish": "length",
+      "tokens": 36,
+      "prompt_tokens": 7,
+      "last": 534
+    },
+    "after": {
+      "text": "Moon.",
+      "finish": "stop",
+      "tokens": 3,
+      "prompt_tokens": 7,
+      "last": 50256
+    }
+  }
+]

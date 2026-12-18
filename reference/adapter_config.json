@@ -1,0 +1,12 @@
+{
+  "num_layers": 12,
+  "lora_parameters": {
+    "rank": 8,
+    "scale": 10.0,
+    "dropout": 0.0,
+    "keys": [
+      "attn.c_attn",
+      "attn.c_proj"
+    ]
+  }
+}
